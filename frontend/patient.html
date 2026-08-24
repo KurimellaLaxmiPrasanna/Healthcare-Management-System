@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📝 Patient Registration</h2>
+
+    <input type="text" id="patient_name" placeholder="Patient Name">
+
+    <input type="number" id="age" placeholder="Age">
+
+    <select id="gender" aria-label="Gender">
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <input type="text" id="blood_group" placeholder="Blood Group">
+
+    <input type="text" id="mobile" placeholder="Mobile Number">
+
+    <textarea id="address" placeholder="Address"></textarea>
+
+    <input type="text" id="disease" placeholder="Disease / Problem">
+
+    <button onclick="registerPatient()">
+        Register Patient
+    </button>
+
+    <br><br>
+
+    <button onclick="window.location.href='index.html'">
+        ⬅ Back to Dashboard
+    </button>
+
+    <p id="message"></p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

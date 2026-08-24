@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>📅 Book Appointment</h2>
+
+    <input type="text" id="patient_name" placeholder="Patient Name">
+
+    <input type="text" id="doctor_name" placeholder="Doctor Name">
+
+    <label for="appointment_date">Appointment Date</label>
+<input type="date" id="appointment_date">
+
+<label for="appointment_time">Appointment Time</label>
+<input type="time" id="appointment_time">
+
+    <textarea id="reason" placeholder="Reason for Appointment"></textarea>
+
+    <button onclick="bookAppointment()">
+        Book Appointment
+    </button>
+
+    <br><br>
+
+    <button onclick="window.location.href='index.html'">
+        ⬅ Back to Dashboard
+    </button>
+
+    <p id="message"></p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

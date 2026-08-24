@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🏥 Healthcare Management System</h2>
+
+    <h3>Welcome, User!</h3>
+
+    <div style="margin:20px 0;">
+
+        <h3>📊 Dashboard Statistics</h3>
+
+        <p><b>👥 Total Patients :</b>
+            <span id="totalPatients">0</span>
+        </p>
+
+        <p><b>👨‍⚕️ Total Doctors :</b>
+            <span id="totalDoctors">0</span>
+        </p>
+
+        <p><b>📅 Total Appointments :</b>
+            <span id="totalAppointments">0</span>
+        </p>
+
+    </div>
+
+    <button onclick="window.location.href='patient.html'">
+        📝 Register Patient
+    </button>
+
+    <br><br>
+
+    <button onclick="window.location.href='records.html'">
+        📋 Patient Records
+    </button>
+
+    <br><br>
+
+    <button onclick="window.location.href='appointment.html'">
+        📅 Book Appointment
+    </button>
+
+    <br><br>
+
+    <button onclick="window.location.href='appointment_records.html'">
+        📖 Appointment Records
+    </button>
+
+    <br><br>
+
+    <button onclick="window.location.href='doctors.html'">
+        👨‍⚕️ View Doctors
+    </button>
+
+    <br><br>
+
+    <button onclick="window.location.href='login.html'">
+        🚪 Logout
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+    loadDashboard();
+</script>
+
+</body>
+
+</html>

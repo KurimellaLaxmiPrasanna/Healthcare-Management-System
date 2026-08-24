@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Records</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container records-container">
+
+    <h2>📋 Patient Records</h2>
+
+    <br>
+
+    <input type="text"
+           id="searchPatient"
+           placeholder="Enter Patient Name">
+
+    <button onclick="searchPatient()">
+        🔍 Search
+    </button>
+
+    <button onclick="loadPatients()">
+        🔄 Show All
+    </button>
+
+    <button onclick="downloadPDF()">
+        📄 Download PDF
+    </button>
+
+    <br><br>
+
+    <table border="1" width="100%" cellpadding="10" cellspacing="0">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Blood Group</th>
+                <th>Mobile</th>
+                <th>Address</th>
+                <th>Disease</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="patientTable">
+
+        </tbody>
+
+    </table>
+
+    <br>
+
+    <button onclick="window.location.href='index.html'">
+        ⬅ Back to Dashboard
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+    loadPatients();
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container records-container">
+
+    <h2>👨‍⚕️ Doctors List</h2>
+
+    <table border="1" width="100%" cellpadding="10" cellspacing="0">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Doctor Name</th>
+                <th>Specialization</th>
+                <th>Qualification</th>
+                <th>Experience</th>
+                <th>Mobile</th>
+            </tr>
+        </thead>
+
+        <tbody id="doctorTable">
+
+        </tbody>
+
+    </table>
+
+    <br>
+
+    <button onclick="window.location.href='index.html'">
+        ⬅ Back to Dashboard
+    </button>
+
+</div>
+
+<script>
+
+async function loadDoctors() {
+
+    try {
+
+        const response = await fetch("http://127.0.0.1:5000/doctors");
+
+        const doctors = await response.json();
+
+        let rows = "";
+
+        doctors.forEach((doctor) => {
+
+            rows += `
+            <tr>
+                <td>${doctor.id}</td>
+                <td>${doctor.doctor_name}</td>
+                <td>${doctor.specialization}</td>
+                <td>${doctor.qualification}</td>
+                <td>${doctor.experience}</td>
+                <td>${doctor.mobile}</td>
+            </tr>
+            `;
+
+        });
+
+        document.getElementById("doctorTable").innerHTML = rows;
+
+    } catch (error) {
+
+        console.log(error);
+
+    }
+
+}
+
+loadDoctors();
+
+</script>
+
+</body>
+
+</html>

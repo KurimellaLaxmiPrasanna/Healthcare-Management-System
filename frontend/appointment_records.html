@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Records</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container records-container">
+
+    <h2>📅 Appointment Records</h2>
+
+    <table border="1" width="100%" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient Name</th>
+                <th>Doctor Name</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Reason</th>
+            </tr>
+        </thead>
+
+        <tbody id="appointmentTable">
+        </tbody>
+
+    </table>
+
+    <br>
+
+    <button onclick="window.location.href='index.html'">
+        ⬅ Back to Dashboard
+    </button>
+
+</div>
+
+<script>
+window.onload = async function () {
+
+    try {
+
+        const response = await fetch("http://127.0.0.1:5000/appointments");
+
+        const data = await response.json();
+
+        let output = "";
+
+        data.forEach(function(item){
+
+            output += `
+            <tr>
+                <td>${item.id}</td>
+                <td>${item.patient_name}</td>
+                <td>${item.doctor_name}</td>
+                <td>${item.appointment_date}</td>
+                <td>${item.appointment_time}</td>
+                <td>${item.reason}</td>
+            </tr>
+            `;
+
+        });
+
+        document.getElementById("appointmentTable").innerHTML = output;
+
+    } catch(error){
+
+        alert("Error : " + error);
+
+    }
+
+}
+</script>
+
+</body>
+</html>
